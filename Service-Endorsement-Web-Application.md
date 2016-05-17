@@ -21,7 +21,7 @@
      `$ source bin/activate`
 
   4. Install required Python packages with pip:
-     $ pip install -r requirements.txt
+     `$ pip install -r requirements.txt`
   If you receive errors with the above, ensure you have 
   lib32z1-dev, libxslt1-dev, libxml2-dev, and python-dev installed. 
 
