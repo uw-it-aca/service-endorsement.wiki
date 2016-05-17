@@ -22,12 +22,14 @@
 
   4. Install required Python packages with pip:
      >$ `pip install -r requirements.txt`
-  If you receive errors with the above, ensure you have 
-  lib32z1-dev, libxslt1-dev, libxml2-dev, and python-dev installed. 
+
+     If you receive errors with the above, ensure you have 
+     lib32z1-dev, libxslt1-dev, libxml2-dev, and python-dev installed. 
 
   5. Create a django project in service-endorsement directory:
      >$ `django-admin.py startproject project .`
-  That '.' at the end is important!
+  
+     That '.' at the end is important!
 
   6. Modify at least the following settings in project/settings.py:
     Add to your INSTALLED_APPS: 
