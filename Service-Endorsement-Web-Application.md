@@ -32,54 +32,56 @@
      That '.' at the end is important!
 
   6. Modify at least the following settings in project/settings.py:
-    Add to your INSTALLED_APPS: 
-    `'south', 'compressor',`
-    `'restclients',`
-    `'templatetag_handlebars',`
-    `'service-endorsement',`
-    `'userservice',`
-    `'django_client_logger',`
-    `'supporttools'`
+     Add to your INSTALLED_APPS: 
+     > `'south', 'compressor',`
+     > `'restclients',`
+     > `'templatetag_handlebars',`
+     > `'service-endorsement',`
+     > `'userservice',`
+     > `'django_client_logger',`
+     > `'supporttools'`
 
-    Add to your MIDDLEWARE_CLASSES:
-        `'userservice.user.UserServiceMiddleware',`
+     Add to your MIDDLEWARE_CLASSES:
+     >`'userservice.user.UserServiceMiddleware',`
 
-    Add to TEMPLATE_CONTEXT_PROCESSORS (may not exist in current django versions, so entire list):
-        `TEMPLATE_CONTEXT_PROCESSORS = (`
-        `'django.contrib.auth.context_processors.auth',`
-        `'django.core.context_processors.debug',`
-        `'django.core.context_processors.i18n',`
-        `'django.core.context_processors.media',`
-        `'django.core.context_processors.static',`
-        `'django.core.context_processors.tz',`
-        `'django.contrib.messages.context_processors.messages',`
-        `'django.core.context_processors.request',`
-        `'service-endorsement.context_processors.has_less_compiled'`
-        `)`
+     Add to TEMPLATE_CONTEXT_PROCESSORS (may not exist in current django versions, so entire list):
+     >  `TEMPLATE_CONTEXT_PROCESSORS = (`
+     >  `'django.contrib.auth.context_processors.auth',`
+     >  `'django.core.context_processors.debug',`
+     >  `'django.core.context_processors.i18n',`
+     >  `'django.core.context_processors.media',`
+     >  `'django.core.context_processors.static',`
+     >  `'django.core.context_processors.tz',`
+     >  `'django.contrib.messages.context_processors.messages',`
+     >  `'django.core.context_processors.request',`
+     >  `'service-endorsement.context_processors.has_less_compiled'`
+     >  `)`
+
     Add:
-       `AUTHZ_GROUP_BACKEND = 'authz_group.authz_implementation.all_ok.AllOK'`
-       `USERSERVICE_ADMIN_GROUP = ''`
-       `RESTCLIENTS_ADMIN_GROUP=''`
-       `RESTCLIENTS_SWS_USE_V5 = True`
-       `RESTCLIENTS_DAO_CACHE_CLASS='restclients.cache_implementation.NoCache'`
+     > `AUTHZ_GROUP_BACKEND = 'authz_group.authz_implementation.all_ok.AllOK'`
+     > `USERSERVICE_ADMIN_GROUP = ''`
+     > `RESTCLIENTS_ADMIN_GROUP=''`
+     > `RESTCLIENTS_SWS_USE_V5 = True`
+     > `RESTCLIENTS_DAO_CACHE_CLASS='restclients.cache_implementation.NoCache'`
        
-    Change TIME_ZONE to 'America/Los_Angeles'
+    Change TIME_ZONE to: 
+     > TIME_ZONE = 'America/Los_Angeles'
 
   7. Update project/urls.py:
-    `from django.conf.urls import patterns, include, url`
-
-    `urlpatterns = patterns('',`
-        `url(r'^support', include('userservice.urls')),`
-        `url(r'^restclients', include('restclients.urls')),`
-        `url(r'^logging/', include('django_client_logger.urls')),`
-        `url(r'^support/', include('supporttools.urls')),`
-        `url(r'^', include('service-endorsement.urls'))`
-    `)`
+     > `from django.conf.urls import patterns, include, url`
+     >
+     > `urlpatterns = patterns('',`
+     >     `url(r'^support', include('userservice.urls')),`
+     >     `url(r'^restclients', include('restclients.urls')),`
+     >     `url(r'^logging/', include('django_client_logger.urls')),`
+     >     `url(r'^support/', include('supporttools.urls')),`
+     >     `url(r'^', include('service-endorsement.urls'))`
+     > `)`
 
   8. Set up the database
-     `$ python manage.py syncdb`
-     `$ python manage.py migrate`
+     >$ `python manage.py syncdb`
+     >$ `python manage.py migrate`
 
   9. Run your development server:
-     `$ python manage.py runserver 0.0.0.0:<your port>`
+     >$ `python manage.py runserver 0.0.0.0:<your port>`
  
