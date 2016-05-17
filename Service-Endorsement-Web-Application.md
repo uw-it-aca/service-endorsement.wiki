@@ -13,20 +13,20 @@
      >             `https://github.com/uw-it-aca/service-endorsement.git`
 
   2. Make your service-endorsement directory into a virtualenv:
-     `$ virtualenv service-endorsement` 
+     >$ `virtualenv service-endorsement` 
 
   3. Activate your virtualenv:
-     `$ cd service-endorsement`
+     >$ `cd service-endorsement`
 
-     `$ source bin/activate`
+     >$ `source bin/activate`
 
   4. Install required Python packages with pip:
-     `$ pip install -r requirements.txt`
+     >$ `pip install -r requirements.txt`
   If you receive errors with the above, ensure you have 
   lib32z1-dev, libxslt1-dev, libxml2-dev, and python-dev installed. 
 
   5. Create a django project in service-endorsement directory:
-     `$ django-admin.py startproject project .`
+     >$ `django-admin.py startproject project .`
   That '.' at the end is important!
 
   6. Modify at least the following settings in project/settings.py:
