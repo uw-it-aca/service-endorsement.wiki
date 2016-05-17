@@ -8,7 +8,9 @@
      `$ easy_install virtualenv`
 
   1. Checkout the master branch of the project repository into your service-endorsement directory:
-     `$ git clone git@github.com:uw-it-aca/service-endorsement.git OR https://github.com/uw-it-aca/service-endorsement.git`
+
+     `$ git clone git@github.com:uw-it-aca/service-endorsement.git` OR 
+                  `https://github.com/uw-it-aca/service-endorsement.git`
 
   2. Make your service-endorsement directory into a virtualenv:
      `$ virtualenv service-endorsement` 
