@@ -1,7 +1,7 @@
 ## Build Your Development Environment:
 
-Prerequisites: A Python installation (2.7 or greater), pip or easy_install, git
-Step-by-step:
+### Prerequisites: A Python installation (2.7 or greater), pip or easy_install, git
+### Step-by-step:
   If you don't have it already, install virtualenv:
      $ pip install virtualenv
   If you don't have pip, you may be able to:
