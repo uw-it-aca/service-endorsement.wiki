@@ -37,6 +37,7 @@
      > `'restclients',`
      > `'templatetag_handlebars',`
      > `'service-endorsement',`
+     >
      > `'userservice',`
      > `'django_client_logger',`
      > `'supporttools'`
