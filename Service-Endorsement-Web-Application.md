@@ -46,6 +46,7 @@
 
      Add to TEMPLATE_CONTEXT_PROCESSORS (may not exist in current django versions, so entire list):
      >  `TEMPLATE_CONTEXT_PROCESSORS = (`
+
      >  `'django.contrib.auth.context_processors.auth',`
 
      >  `'django.core.context_processors.debug',`
@@ -84,6 +85,7 @@
      > `from django.conf.urls import patterns, include, url`
      >
      > `urlpatterns = patterns('',`
+
      >     `url(r'^support', include('userservice.urls')),`
 
      >     `url(r'^restclients', include('restclients.urls')),`
