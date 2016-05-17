@@ -33,13 +33,20 @@
 
   6. Modify at least the following settings in project/settings.py:
      Add to your INSTALLED_APPS: 
-     > `'south', 'compressor',`
+     > `'south', 
+
+     > 'compressor',`
+
      > `'restclients',`
+
      > `'templatetag_handlebars',`
+
      > `'service-endorsement',`
-     >
+     
      > `'userservice',`
+
      > `'django_client_logger',`
+
      > `'supporttools'`
 
      Add to your MIDDLEWARE_CLASSES:
