@@ -17,6 +17,7 @@
 
   3. Activate your virtualenv:
      `$ cd service-endorsement`
+
      `$ source bin/activate`
 
   4. Install required Python packages with pip:
