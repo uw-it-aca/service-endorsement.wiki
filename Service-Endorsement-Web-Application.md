@@ -30,7 +30,7 @@
   That '.' at the end is important!
 
   6. Modify at least the following settings in project/settings.py:
-    `Add to your INSTALLED_APPS: `
+    Add to your INSTALLED_APPS: 
     `'south', 'compressor',`
     `'restclients',`
     `'templatetag_handlebars',`
@@ -39,10 +39,10 @@
     `'django_client_logger',`
     `'supporttools'`
 
-    `Add to your MIDDLEWARE_CLASSES:`
+    Add to your MIDDLEWARE_CLASSES:
         `'userservice.user.UserServiceMiddleware',`
 
-    `Add to TEMPLATE_CONTEXT_PROCESSORS (may not exist in current django versions, so entire list):`
+    Add to TEMPLATE_CONTEXT_PROCESSORS (may not exist in current django versions, so entire list):
         `TEMPLATE_CONTEXT_PROCESSORS = (`
         `'django.contrib.auth.context_processors.auth',`
         `'django.core.context_processors.debug',`
@@ -54,14 +54,14 @@
         `'django.core.context_processors.request',`
         `'service-endorsement.context_processors.has_less_compiled'`
         `)`
-    `Add: `
+    Add:
        `AUTHZ_GROUP_BACKEND = 'authz_group.authz_implementation.all_ok.AllOK'`
        `USERSERVICE_ADMIN_GROUP = ''`
        `RESTCLIENTS_ADMIN_GROUP=''`
        `RESTCLIENTS_SWS_USE_V5 = True`
        `RESTCLIENTS_DAO_CACHE_CLASS='restclients.cache_implementation.NoCache'`
        
-    `Change TIME_ZONE to 'America/Los_Angeles'`
+    Change TIME_ZONE to 'America/Los_Angeles'
 
   7. Update project/urls.py:
     `from django.conf.urls import patterns, include, url`
