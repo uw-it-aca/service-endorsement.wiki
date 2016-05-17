@@ -33,9 +33,9 @@
 
   6. Modify at least the following settings in project/settings.py:
      Add to your INSTALLED_APPS: 
-     > `'south', 
+     > `'south', `
 
-     > 'compressor',`
+     > `'compressor',`
 
      > `'restclients',`
 
