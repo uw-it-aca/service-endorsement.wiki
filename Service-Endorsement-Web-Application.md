@@ -41,7 +41,7 @@
 
      > `'templatetag_handlebars',`
 
-     > `'service-endorsement',`
+     > `'endorsement',`
      
      > `'userservice',`
 
@@ -82,8 +82,6 @@
 
      > `RESTCLIENTS_ADMIN_GROUP=''`
 
-     > `RESTCLIENTS_SWS_USE_V5 = True`
-
      > `RESTCLIENTS_DAO_CACHE_CLASS='restclients.cache_implementation.NoCache'`
        
     Change TIME_ZONE to: 
@@ -102,7 +100,7 @@
 
      >     `url(r'^support/', include('supporttools.urls')),`
 
-     >     `url(r'^', include('service-endorsement.urls'))`
+     >     `url(r'^', include('endorsement.urls'))`
 
      > `)`
 
