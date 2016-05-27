@@ -33,8 +33,7 @@
 
   6. Modify at least the following settings in project/settings.py:
      Add to your INSTALLED_APPS: 
-     > `'south', `
-
+     
      > `'compressor',`
 
      > `'restclients',`
@@ -88,9 +87,8 @@
      > TIME_ZONE = 'America/Los_Angeles'
 
   7. Update project/urls.py:
-     > `from django.conf.urls import patterns, include, url`
-     >
-     > `urlpatterns = patterns('',`
+     
+     > `urlpatterns = [`
 
      >     `url(r'^support', include('userservice.urls')),`
 
@@ -102,10 +100,9 @@
 
      >     `url(r'^', include('endorsement.urls'))`
 
-     > `)`
+     > `]`
 
   8. Set up the database
-     >$ `python manage.py syncdb`
      >$ `python manage.py migrate`
 
   9. Run your development server:
