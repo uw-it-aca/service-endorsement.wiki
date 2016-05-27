@@ -88,7 +88,9 @@
 
   7. Update project/urls.py:
      
-     > `urlpatterns = [`
+     >`from django.conf.urls import patterns, include, url`
+
+     > `urlpatterns = patterns('',`
 
      >     `url(r'^support', include('userservice.urls')),`
 
@@ -100,7 +102,7 @@
 
      >     `url(r'^', include('endorsement.urls'))`
 
-     > `]`
+     > `)`
 
   8. Set up the database
      >$ `python manage.py migrate`
