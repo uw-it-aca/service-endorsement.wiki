@@ -23,9 +23,6 @@
   4. Install required Python packages with pip:
      >$ `pip install -r requirements.txt`
 
-     If you receive errors with the above, ensure you have 
-     lib32z1-dev, libxslt1-dev, libxml2-dev, and python-dev installed. 
-
   5. Create a django project in service-endorsement directory:
      >$ `django-admin.py startproject project .`
   
@@ -51,28 +48,17 @@
      Add to your MIDDLEWARE_CLASSES:
      >`'userservice.user.UserServiceMiddleware',`
 
-     Add to TEMPLATE_CONTEXT_PROCESSORS (may not exist in current django versions, so entire list):
-     >  `TEMPLATE_CONTEXT_PROCESSORS = (`
+     Add to TEMPLATES, context_processors:
+     
+     >  `'endorsement.context_processors.has_less_compiled',`
 
-     >  `'django.contrib.auth.context_processors.auth',`
+     >  ''supporttools.context_processors.supportools_globals',`
 
-     >  `'django.core.context_processors.debug',`
-
-     >  `'django.core.context_processors.i18n',`
-
-     >  `'django.core.context_processors.media',`
-
-     >  `'django.core.context_processors.static',`
-
-     >  `'django.core.context_processors.tz',`
-
-     >  `'django.contrib.messages.context_processors.messages',`
-
-     >  `'django.core.context_processors.request',`
-
-     >  `'service-endorsement.context_processors.has_less_compiled'`
-
-     >  `)`
+    Add:
+     > `AUTHENTICATION_BACKENDS = [`
+     > `'django.contrib.auth.backends.RemoteUserBackend',`
+     > `'django.contrib.auth.backends.ModelBackend',`
+     > `]`
 
     Add:
      > `AUTHZ_GROUP_BACKEND = 'authz_group.authz_implementation.all_ok.AllOK'`
@@ -88,9 +74,9 @@
 
   7. Update project/urls.py:
      
-     >`from django.conf.urls import patterns, include, url`
+     >`from django.conf.urls import include, url`
 
-     > `urlpatterns = patterns('',`
+     > `urlpatterns = [`
 
      >     `url(r'^support', include('userservice.urls')),`
 
@@ -100,12 +86,12 @@
 
      >     `url(r'^support/', include('supporttools.urls')),`
 
-     >     `url(r'^', include('endorsement.urls'))`
+     >     `url(r'^', include('endorsement.urls')),`
 
-     > `)`
+     > `]`
 
   8. Set up the database
-     >$ `python manage.py migrate`
+     >$ `python manage.py migrate --run-syncdb`
 
   9. Run your development server:
      >$ `python manage.py runserver 0.0.0.0:<your port>`
