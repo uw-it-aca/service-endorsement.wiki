@@ -73,6 +73,10 @@
    ]
 
     Add:
+     > `MEDIA_URL = 'http://ipe.cac.washington.edu:your-port/media/'
+
+     > `MEDIA_ROOT = ''`
+
      > `AUTHZ_GROUP_BACKEND = 'authz_group.authz_implementation.all_ok.AllOK'`
 
      > `USERSERVICE_ADMIN_GROUP = ''`
@@ -83,6 +87,7 @@
        
     Change TIME_ZONE to: 
      > TIME_ZONE = 'America/Los_Angeles'
+
 
   7. Update project/urls.py:
      
