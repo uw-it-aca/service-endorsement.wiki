@@ -46,10 +46,11 @@
      > `'supporttools'`
    
     Add:
-    > DEFAULT_INDEX_TABLESPACE = ''
-    > MIGRATION_MODULES = {
-    >     'endorsement': 'endorsement.migrations'
-    > }
+    > `DEFAULT_INDEX_TABLESPACE = ''`
+
+    > `MIGRATION_MODULES = {`
+    > `   'endorsement': 'endorsement.migrations'`
+    > `}`
 
 
     MIDDLEWARE_CLASSES  = [
