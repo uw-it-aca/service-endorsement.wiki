@@ -60,12 +60,12 @@
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.auth.middleware.PersistentRemoteUserMiddleware',
+    > `'django.contrib.auth.middleware.PersistentRemoteUserMiddleware',`
     'django.contrib.auth.middleware.SessionAuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'django_mobileesp.middleware.UserAgentDetectionMiddleware',
-    'userservice.user.UserServiceMiddleware',
+    >`'userservice.user.UserServiceMiddleware',`
    ]
 
    TEMPLATES = [
