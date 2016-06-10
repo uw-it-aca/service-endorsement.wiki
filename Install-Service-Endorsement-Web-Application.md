@@ -70,7 +70,7 @@
    >
    > `          'supporttools.context_processors.supportools_globals',`
    > `           'endorsement.context_processors.has_less_compiled'`
-   >        ],
+   > `]`
 
     Add:
      > `AUTHZ_GROUP_BACKEND = 'authz_group.authz_implementation.all_ok.AllOK'`
