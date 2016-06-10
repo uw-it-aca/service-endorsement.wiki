@@ -45,7 +45,7 @@
 
      > `'supporttools'`
 
-    Make your MIDDLEWARE_CLASSES  = [
+    MIDDLEWARE_CLASSES  = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
@@ -60,10 +60,7 @@
     'userservice.user.UserServiceMiddleware',
    ]
 
-     
-
-    Add:
-     TEMPLATES = [
+   TEMPLATES = [
      {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
         'DIRS': [],
