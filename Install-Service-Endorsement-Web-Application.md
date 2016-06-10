@@ -65,8 +65,7 @@
     >`'userservice.user.UserServiceMiddleware',`
    ]
 
-   Add to TEMPLATES, 
-   > 'context_processors': [
+   Add to TEMPLATES,  'context_processors': [
    >
    > `          'supporttools.context_processors.supportools_globals',`
    > `           'endorsement.context_processors.has_less_compiled'`
