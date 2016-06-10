@@ -54,11 +54,8 @@
 
 
     MIDDLEWARE_CLASSES  = [
-    'django.middleware.security.SecurityMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.locale.LocaleMiddleware',
-    'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
+     
+    ...
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     > `'django.contrib.auth.middleware.PersistentRemoteUserMiddleware',`
     'django.contrib.auth.middleware.SessionAuthenticationMiddleware',
@@ -68,32 +65,12 @@
     >`'userservice.user.UserServiceMiddleware',`
    ]
 
-   TEMPLATES = [
-     {
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
-        'APP_DIRS': True,
-        'OPTIONS': {
-            'context_processors': [
-                'django.core.context_processors.i18n',
-                'django.core.context_processors.media',
-                'django.core.context_processors.static',
-                'django.core.context_processors.tz',
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
-                'django.template.context_processors.debug',
-                'django.template.context_processors.request',
-                'supporttools.context_processors.supportools_globals',
-                'endorsement.context_processors.has_less_compiled'
-            ],
-        },
-    },
-]
-
-    
-     > `AUTHENTICATION_BACKENDS = [`
-     > `'django.contrib.auth.backends.ModelBackend',`
-     > `]`
+   Add to TEMPLATES, 
+   > 'context_processors': [
+   >
+   > `          'supporttools.context_processors.supportools_globals',`
+   > `           'endorsement.context_processors.has_less_compiled'`
+   >        ],
 
     Add:
      > `AUTHZ_GROUP_BACKEND = 'authz_group.authz_implementation.all_ok.AllOK'`
