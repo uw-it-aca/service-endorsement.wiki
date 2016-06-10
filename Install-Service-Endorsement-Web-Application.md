@@ -44,6 +44,13 @@
      > `'django_client_logger',`
 
      > `'supporttools'`
+   
+    Add:
+    > DEFAULT_INDEX_TABLESPACE = ''
+    > MIGRATION_MODULES = {
+    >     'endorsement': 'endorsement.migrations'
+    > }
+
 
     MIDDLEWARE_CLASSES  = [
     'django.middleware.security.SecurityMiddleware',
