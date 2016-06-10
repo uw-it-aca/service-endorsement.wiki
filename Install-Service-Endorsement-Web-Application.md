@@ -70,6 +70,7 @@
    >
    > `          'supporttools.context_processors.supportools_globals',`
    > `           'endorsement.context_processors.has_less_compiled'`
+   >
    > `]`
 
     Add:
