@@ -45,8 +45,22 @@
 
      > `'supporttools'`
 
-     Add to your MIDDLEWARE_CLASSES:
-     >`'userservice.user.UserServiceMiddleware',`
+    Make your MIDDLEWARE_CLASSES  = [
+    'django.middleware.security.SecurityMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.auth.middleware.PersistentRemoteUserMiddleware',
+    'django.contrib.auth.middleware.SessionAuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'django_mobileesp.middleware.UserAgentDetectionMiddleware',
+    'userservice.user.UserServiceMiddleware',
+   ]
+
+     
 
     Add:
      TEMPLATES = [
@@ -73,7 +87,6 @@
 
     
      > `AUTHENTICATION_BACKENDS = [`
-     > `'django.contrib.auth.backends.RemoteUserBackend',`
      > `'django.contrib.auth.backends.ModelBackend',`
      > `]`
 
