@@ -61,7 +61,7 @@
     'django.contrib.auth.middleware.SessionAuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'django_mobileesp.middleware.UserAgentDetectionMiddleware',
+    >`'django_mobileesp.middleware.UserAgentDetectionMiddleware',`
     >`'userservice.user.UserServiceMiddleware',`
    ]
 
