@@ -73,7 +73,7 @@
    ]
 
     Add:
-     > `MEDIA_URL = 'http://ipe.cac.washington.edu:your-port/media/'
+     > `MEDIA_URL = 'http://ipe.cac.washington.edu:your-port/media/'`
 
      > `MEDIA_ROOT = ''`
 
