@@ -109,6 +109,7 @@
 
   8. Set up the database
      >$ `python manage.py migrate --run-syncdb`
+
      >$ `manage.py migrate endorsement`
 
   9. Run your development server:
