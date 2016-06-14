@@ -35,11 +35,17 @@
      Add to your INSTALLED_APPS: 
      
      > `'compressor',`
+
      > `'restclients',`
+
      > `'templatetag_handlebars',`
+
      > `'endorsement',` 
+
      > `'userservice',`
+
      > `'django_client_logger',`
+
      > `'supporttools'`
    
     Add:
@@ -64,17 +70,25 @@
 
    Add to TEMPLATES,  'context_processors': [
    >
+ 
    > `          'supporttools.context_processors.supportools_globals',`
+
    > `           'endorsement.context_processors.has_less_compiled'`
-   >
+ 
+  >
    ]
 
     Add:
      > `MEDIA_URL = 'http://ipe.cac.washington.edu:your-port/media/'`
+
      > `MEDIA_ROOT = ''`
+
      > `AUTHZ_GROUP_BACKEND = 'authz_group.authz_implementation.all_ok.AllOK'`
+
      > `USERSERVICE_ADMIN_GROUP = ''`
+
      > `RESTCLIENTS_ADMIN_GROUP=''`
+
      > `RESTCLIENTS_DAO_CACHE_CLASS='restclients.cache_implementation.NoCache'`
        
     Change TIME_ZONE to: 
@@ -86,11 +100,17 @@
      >`from django.conf.urls import include, url`
 
      > `urlpatterns = [`
+
      >     `url(r'^support', include('userservice.urls')),`
+
      >     `url(r'^restclients', include('restclients.urls')),`
+
      >     `url(r'^logging/', include('django_client_logger.urls')),`
+
      >     `url(r'^support/', include('supporttools.urls')),`
+
      >     `url(r'^', include('endorsement.urls')),`
+
      > `]`
 
   9. Set up the database
