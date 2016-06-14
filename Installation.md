@@ -12,40 +12,34 @@
      >$ `git clone git@github.com:uw-it-aca/service-endorsement.git` OR 
      >             `https://github.com/uw-it-aca/service-endorsement.git`
 
-1a. Switch to develop branch 
-> $ git checkout develop 
-  
-2. Make your service-endorsement directory into a virtualenv:
+  2. Switch to develop branch 
+     > $ `git checkout develop` 
+
+  3. Make your service-endorsement directory into a virtualenv:
      >$ `virtualenv service-endorsement` 
 
-  3. Activate your virtualenv:
+  4. Activate your virtualenv:
      >$ `cd service-endorsement`
 
      >$ `source bin/activate`
 
-  4. Install required Python packages with pip:
+  5. Install required Python packages with pip:
      >$ `pip install -r requirements.txt`
 
-  5. Create a django project in service-endorsement directory:
+  6. Create a django project in service-endorsement directory:
      >$ `django-admin.py startproject project .`
   
      That '.' at the end is important!
 
-  6. Modify at least the following settings in project/settings.py:
+  7. Modify at least the following settings in project/settings.py:
      Add to your INSTALLED_APPS: 
      
      > `'compressor',`
-
      > `'restclients',`
-
      > `'templatetag_handlebars',`
-
-     > `'endorsement',`
-     
+     > `'endorsement',` 
      > `'userservice',`
-
      > `'django_client_logger',`
-
      > `'supporttools'`
    
     Add:
@@ -77,44 +71,33 @@
 
     Add:
      > `MEDIA_URL = 'http://ipe.cac.washington.edu:your-port/media/'`
-
      > `MEDIA_ROOT = ''`
-
      > `AUTHZ_GROUP_BACKEND = 'authz_group.authz_implementation.all_ok.AllOK'`
-
      > `USERSERVICE_ADMIN_GROUP = ''`
-
      > `RESTCLIENTS_ADMIN_GROUP=''`
-
      > `RESTCLIENTS_DAO_CACHE_CLASS='restclients.cache_implementation.NoCache'`
        
     Change TIME_ZONE to: 
      > TIME_ZONE = 'America/Los_Angeles'
 
 
-  7. Update project/urls.py:
+  8. Update project/urls.py:
      
      >`from django.conf.urls import include, url`
 
      > `urlpatterns = [`
-
      >     `url(r'^support', include('userservice.urls')),`
-
      >     `url(r'^restclients', include('restclients.urls')),`
-
      >     `url(r'^logging/', include('django_client_logger.urls')),`
-
      >     `url(r'^support/', include('supporttools.urls')),`
-
      >     `url(r'^', include('endorsement.urls')),`
-
      > `]`
 
-  8. Set up the database
+  9. Set up the database
      >$ `python manage.py migrate --run-syncdb`
 
      >$ `manage.py migrate endorsement`
 
-  9. Run your development server:
+  10. Run your development server:
      >$ `python manage.py runserver 0.0.0.0:<your port>`
  
