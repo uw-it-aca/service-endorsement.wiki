@@ -12,7 +12,7 @@
      >$ `git clone git@github.com:uw-it-aca/service-endorsement.git` OR 
      >             `https://github.com/uw-it-aca/service-endorsement.git`
 
-  2. Switch to develop branch 
+  2. From within the new service-endorsement directory, switch to develop branch 
      > $ `git checkout develop` 
 
   3. Make your service-endorsement directory into a virtualenv:
