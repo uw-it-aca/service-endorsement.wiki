@@ -82,9 +82,6 @@
    ]
 
     Add:
-     > `MEDIA_URL = 'http://ipe.cac.washington.edu:your-port/media/'`
-
-     > `MEDIA_ROOT = ''`
 
      > `AUTHZ_GROUP_BACKEND = 'authz_group.authz_implementation.all_ok.AllOK'`
 
@@ -94,8 +91,14 @@
 
      > `RESTCLIENTS_DAO_CACHE_CLASS='restclients.cache_implementation.NoCache'`
        
-    Change TIME_ZONE to: 
+    Change: 
      > TIME_ZONE = 'America/Los_Angeles'
+
+     > `USE_TZ = True`
+
+     > `MEDIA_URL = 'http://ipe.cac.washington.edu:your-port/media/'`
+
+     > `STATIC_URL = 'http://ipe.cac.washington.edu:your-port/static/'`
 
 
   8. Update project/urls.py:
