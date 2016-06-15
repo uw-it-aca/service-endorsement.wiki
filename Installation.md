@@ -137,5 +137,6 @@
 
   10. Run your development server:
      >$ `export REMOTE_USER=jstaff`
+
      >$ `./manage.py runserver 0.0.0.0:<your port>`
  
