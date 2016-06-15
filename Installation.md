@@ -113,7 +113,10 @@
 
      > `]`
 
-  9. Set up the database
+  9. Set the environment variable
+     >$ `export DJANGO_SETTINGS_MODULE=project.settings`
+
+  10. Set up the database
      >$ `python manage.py migrate --run-syncdb`
 
      >$ `manage.py migrate endorsement`
