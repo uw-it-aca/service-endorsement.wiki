@@ -30,6 +30,9 @@
      >$ `django-admin.py startproject project .`
   
      That '.' at the end is important!
+    
+     Make manage.py runable:
+     >$ `chmod 755 manage.py`
 
   7. Modify at least the following settings in project/settings.py:
      Add to your INSTALLED_APPS: 
@@ -117,10 +120,10 @@
      >$ `export DJANGO_SETTINGS_MODULE=project.settings`
 
   10. Set up the database
-     >$ `python manage.py migrate --run-syncdb`
+     >$ `./manage.py migrate --run-syncdb`
 
-     >$ `manage.py migrate endorsement`
+     >$ `./manage.py migrate endorsement`
 
   10. Run your development server:
-     >$ `python manage.py runserver 0.0.0.0:<your port>`
+     >$ `./manage.py runserver 0.0.0.0:<your port>`
  
