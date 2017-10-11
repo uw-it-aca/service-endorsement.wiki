@@ -34,106 +34,146 @@
      Make manage.py runable:
      >$ `chmod 755 manage.py`
 
-  7. Modify at least the following settings in project/settings.py:
-     Add to your INSTALLED_APPS: 
-     
-     > `'compressor',`
+  7. Modify project/settings.py by adding the following:  
+Add to your INSTALLED_APPS list
+```
+        'compressor',
+        'templatetag_handlebars',
+        'endorsement',
+        'userservice',
+        'django_client_logger',
+        'supporttools'
+```
+Add the variable
+```
+        DEFAULT_INDEX_TABLESPACE = ''
+```
+Change MIDDLEWARE to MIDDLEWARE_CLASSES, and add to the end of the list:
+```
+        'django_mobileesp.middleware.UserAgentDetectionMiddleware',
+        'userservice.user.UserServiceMiddleware',
+```
+In the TEMPLATES setting add to the'OPTIONS' list:
+```
+        'supporttools.context_processors.supportools_globals',
+        'endorsement.context_processors.has_less_compiled'
+```
+And finally add and edit the filename paths as desired:
+```
+        STATIC_ROOT = 'static/'
 
-     > `'restclients',`
+        AUTHENTICATION_BACKENDS = [
+            'django.contrib.auth.backends.RemoteUserBackend',
+        ]
 
-     > `'templatetag_handlebars',`
+        AUTHZ_GROUP_BACKEND = 'authz_group.authz_implementation.all_ok.AllOK'
+        USERSERVICE_ADMIN_GROUP = ''
+        RESTCLIENTS_ADMIN_GROUP = ''
+        RESTCLIENTS_DAO_CACHE_CLASS = 'restclients_core.cache.NoCache'
 
-     > `'endorsement',` 
-
-     > `'userservice',`
-
-     > `'django_client_logger',`
-
-     > `'supporttools'`
-   
-    Add:
-    > `DEFAULT_INDEX_TABLESPACE = ''`
-
-    > `MIGRATION_MODULES = {`
-    > `   'endorsement': 'endorsement.migrations'`
-    > `}`
-
-
-    MIDDLEWARE_CLASSES  = [
-     
-    ...
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    > `'django.contrib.auth.middleware.PersistentRemoteUserMiddleware',`
-    'django.contrib.auth.middleware.SessionAuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    >`'django_mobileesp.middleware.UserAgentDetectionMiddleware',`
-    >`'userservice.user.UserServiceMiddleware',`
-   ]
-
-   AUTHENTICATION_BACKENDS = [
-
-   > `'django.contrib.auth.backends.RemoteUserBackend',`
-   > `'django.contrib.auth.backends.ModelBackend',`
-
-   ]
-
-
-   Add to TEMPLATES,  'context_processors': [
-   >
+        LOGGING = {
+            'version': 1,
+            'disable_existing_loggers': False,
+            'formatters': {
+                'verbose': {
+                    'format': '%(levelname)s %(asctime)s %(module)s %(process)d %(thread)d %(message)s'
+                },
+                'simple': {
+                    'format': '%(asctime)s %(levelname)s %(message)s'
+                },
+            },
+            'filters': {
+                'require_debug_false': {
+                    '()': 'django.utils.log.RequireDebugFalse'
+                }
+            },
+            'handlers': {
+                'endorsements_file': {
+                    'level': 'DEBUG',
+                    'formatter': 'simple',
+                    'class': 'logging.handlers.TimedRotatingFileHandler',
+                    'filename': '/tmp/endorsements.log',
+                    'when': 'midnight',
+                    'interval': 1,
+                    'backupCount': 7
+                },
+                'sws_file': {
+                    'level': 'DEBUG',
+                    'formatter': 'simple',
+                    'class': 'logging.handlers.TimedRotatingFileHandler',
+                    'filename': '/home/mikes/projects/service-endorsement/logs/sws_client.log',
+                    'when': 'midnight',
+                    'interval': 1,
+                    'backupCount': 7
+                },
+                'gws_file': {
+                    'level': 'DEBUG',
+                    'formatter': 'simple',
+                    'class': 'logging.handlers.TimedRotatingFileHandler',
+                    'filename': '/home/mikes/projects/service-endorsement/logs/gws_client.log',
+                    'when': 'midnight',
+                    'interval': 1,
+                    'backupCount': 7
+                },
+                'pws_file': {
+                    'level': 'DEBUG',
+                    'formatter': 'simple',
+                    'class': 'logging.handlers.TimedRotatingFileHandler',
+                    'filename': '/home/mikes/projects/service-endorsement/logs/pws_client.log',
+                    'when': 'midnight',
+                    'interval': 1,
+                    'backupCount': 7
+                },
+                'mail_admins': {
+                    'level': 'ERROR',
+                    'filters': ['require_debug_false'],
+                    'class': 'django.utils.log.AdminEmailHandler'
+                },
+            },
+            'loggers': {
+                'sws': {
+                    'handlers': ['sws_file'],
+                    'level': 'DEBUG'
+                },
+                'gws': {
+                    'handlers': ['gws_file'],
+                    'level': 'DEBUG'
+                },
+                'pws': {
+                    'handlers': ['pws_file'],
+                    'level': 'DEBUG'
+                },
+                'endorcements': {
+                    'handlers': ['endorsements_file'],
+                    'level': 'DEBUG'
+                },
+                'django.request': {
+                    'handlers': ['mail_admins'],
+                    'level': 'ERROR',
+                    'propagate': True,
+                },
+            }
+        }
+```
  
-   > `          'supporttools.context_processors.supportools_globals',`
+  8. Update project/urls.py by changing it to:
+```
+        from django.conf.urls import url, include
+        #from django.contrib import admin
 
-   > `           'endorsement.context_processors.has_less_compiled'`
- 
-  >
-   ]
-
-    Add:
-
-     > `AUTHZ_GROUP_BACKEND = 'authz_group.authz_implementation.all_ok.AllOK'`
-
-     > `USERSERVICE_ADMIN_GROUP = ''`
-
-     > `RESTCLIENTS_ADMIN_GROUP=''`
-
-     > `RESTCLIENTS_DAO_CACHE_CLASS='restclients.cache_implementation.NoCache'`
-       
-    Change: 
-     > TIME_ZONE = 'America/Los_Angeles'
-
-     > `USE_TZ = True`
-
-     > `MEDIA_URL = 'http://ipe.cac.washington.edu:your-port/media/'`
-
-     > `STATIC_URL = 'http://ipe.cac.washington.edu:your-port/static/'`
-
-
-  8. Update project/urls.py:
-     
-     >`from django.conf.urls import include, url`
-
-     > `urlpatterns = [`
-
-     >     `url(r'^support', include('userservice.urls')),`
-
-     >     `url(r'^restclients', include('restclients.urls')),`
-
-     >     `url(r'^logging/', include('django_client_logger.urls')),`
-
-     >     `url(r'^support/', include('supporttools.urls')),`
-
-     >     `url(r'^', include('endorsement.urls')),`
-
-     > `]`
+        urlpatterns = [
+            #url(r'^admin/', admin.site.urls),
+            url(r'^support', include('userservice.urls')),
+            url(r'^logging/', include('django_client_logger.urls')),
+            url(r'^', include('endorsement.urls')),
+        ]
+```
 
   9. Set the environment variable
      >$ `export DJANGO_SETTINGS_MODULE=project.settings`
 
   10. Set up the database
-     >$ `./manage.py migrate --run-syncdb`
-
-     >$ `./manage.py migrate endorsement`
+     >$ `./manage.py migrate`
 
   10. Run your development server:
      >$ `export REMOTE_USER=jstaff`
