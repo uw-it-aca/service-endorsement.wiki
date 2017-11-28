@@ -9,8 +9,8 @@
 
   1. Checkout the master branch of the project repository into your service-endorsement directory:
 
-     >$ `git clone git@github.com:uw-it-aca/service-endorsement.git` OR 
-     >             `https://github.com/uw-it-aca/service-endorsement.git`
+     >$ `git clone git@github.com:uw-it-aca/service-endorsement.git ./service-endorsement` OR 
+     >          `git clone https://github.com/uw-it-aca/service-endorsement.git ./service-endorsement`
 
   2. From within the new service-endorsement directory, switch to develop branch 
      > $ `git checkout develop` 
@@ -50,17 +50,37 @@ Add the variable
 ```
 Change MIDDLEWARE to MIDDLEWARE_CLASSES, and add to the end of the list:
 ```
+        'django.contrib.auth.middleware.PersistentRemoteUserMiddleware',
         'django_mobileesp.middleware.UserAgentDetectionMiddleware',
         'userservice.user.UserServiceMiddleware',
 ```
 In the TEMPLATES setting add to the'OPTIONS' list:
 ```
         'supporttools.context_processors.supportools_globals',
-        'endorsement.context_processors.has_less_compiled'
+        'endorsement.context_processors.is_desktop'
 ```
 And finally add and edit the filename paths as desired:
 ```
-        STATIC_ROOT = 'static/'
+        MEDIA_URL = '/media/'
+        MEDIA_ROOT = 'media/'
+        STATIC_URL = '/static/'
+        STATIC_ROOT = '/tmp/'
+
+        # django mobileesp
+        from django_mobileesp.detector import mobileesp_agent as agent
+        DETECT_USER_AGENTS = {
+            'is_tablet': agent.detectTierTablet,
+            'is_mobile': agent.detectMobileQuick,
+        }
+
+        COMPRESS_ROOT = "/tmp/"
+        COMPRESS_PRECOMPILERS = (
+            ('text/less', 'lessc {infile} {outfile}'),
+            ('text/x-sass', 'pyscss {infile} > {outfile}'),
+            ('text/x-scss', 'pyscss {infile} > {outfile}'),
+        )
+        COMPRESS_ENABLED = False
+        COMPRESS_OFFLINE = False
 
         AUTHENTICATION_BACKENDS = [
             'django.contrib.auth.backends.RemoteUserBackend',
@@ -110,7 +130,7 @@ And finally add and edit the filename paths as desired:
                     'level': 'DEBUG',
                     'formatter': 'simple',
                     'class': 'logging.handlers.TimedRotatingFileHandler',
-                    'filename': '/home/mikes/projects/service-endorsement/logs/gws_client.log',
+                    'filename': '/tmp/gws_client.log',
                     'when': 'midnight',
                     'interval': 1,
                     'backupCount': 7
@@ -119,7 +139,7 @@ And finally add and edit the filename paths as desired:
                     'level': 'DEBUG',
                     'formatter': 'simple',
                     'class': 'logging.handlers.TimedRotatingFileHandler',
-                    'filename': '/home/mikes/projects/service-endorsement/logs/pws_client.log',
+                    'filename': '/tmp/pws_client.log',
                     'when': 'midnight',
                     'interval': 1,
                     'backupCount': 7
