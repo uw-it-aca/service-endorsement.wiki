@@ -64,7 +64,20 @@ And finally add and edit the filename paths as desired:
         MEDIA_URL = '/media/'
         MEDIA_ROOT = 'media/'
         STATIC_URL = '/static/'
-        STATIC_ROOT = '/tmp/'
+        STATIC_ROOT = '/tmp/static'
+
+        STATICFILES_FINDERS = (
+            "django.contrib.staticfiles.finders.FileSystemFinder",
+            "django.contrib.staticfiles.finders.AppDirectoriesFinder",
+            "compressor.finders.CompressorFinder",
+        )
+
+        STATICFILES_DIRS = (
+            os.path.join(BASE_DIR, 'static'),
+        )
+
+        SUPPORTTOOLS_PARENT_APP = "Coda"
+        SUPPORTTOOLS_PARENT_APP_URL = "/"
 
         # django mobileesp
         from django_mobileesp.detector import mobileesp_agent as agent
@@ -121,7 +134,7 @@ And finally add and edit the filename paths as desired:
                     'level': 'DEBUG',
                     'formatter': 'simple',
                     'class': 'logging.handlers.TimedRotatingFileHandler',
-                    'filename': '/home/mikes/projects/service-endorsement/logs/sws_client.log',
+                    'filename': '/tmp/sws_client.log',
                     'when': 'midnight',
                     'interval': 1,
                     'backupCount': 7
