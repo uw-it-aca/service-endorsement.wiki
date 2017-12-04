@@ -76,7 +76,7 @@ And finally add and edit the filename paths as desired:
             os.path.join(BASE_DIR, 'static'),
         )
 
-        SUPPORTTOOLS_PARENT_APP = "Coda"
+        SUPPORTTOOLS_PARENT_APP = "Svc En't"
         SUPPORTTOOLS_PARENT_APP_URL = "/"
 
         # django mobileesp
