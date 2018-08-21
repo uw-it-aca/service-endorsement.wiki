@@ -41,6 +41,8 @@ Add to your INSTALLED_APPS list
         'templatetag_handlebars',
         'endorsement',
         'userservice',
+        'authz_group',
+        'uw_saml',
         'django_client_logger',
         'supporttools'
 ```
@@ -58,6 +60,20 @@ In the TEMPLATES setting add to the'OPTIONS' list:
 ```
         'supporttools.context_processors.supportools_globals',
         'endorsement.context_processors.is_desktop'
+```
+
+Add mock SAML attributes for the authenticated user runserver uses for default:
+```
+        LOGIN_URL = reverse_lazy('saml_login')
+        LOGOUT_URL = reverse_lazy('saml_logout')
+        MOCK_SAML_ATTRIBUTES = {
+            'uwnetid': ['jstaff'],
+            'affiliations': ['employee', 'member'],
+            'eppn': ['jstaff@washington.edu'],
+            'scopedAffiliations': ['employee@washington.edu', 'member@washington.edu'],
+            'isMemberOf': ['u_test_group', 'u_test_another_group',
+                   'u_acadev_provision_support'],
+        }
 ```
 And finally add and edit the filename paths as desired:
 ```
