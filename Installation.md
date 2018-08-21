@@ -75,6 +75,13 @@ Add mock SAML attributes for the authenticated user runserver uses for default:
                    'u_acadev_provision_support'],
         }
 ```
+Add variables for safe email backend to test notifications
+```
+        EMAIL_BACKEND = 'saferecipient.EmailBackend'
+        EMAIL_HOST = 'appsubmit.cac.washington.edu'
+        EMAIL_NOREPLY_ADDRESS = 'Service Endorsement <endorsement-noreply@uw.edu>'
+        SAFE_EMAIL_RECIPIENT = 'mikes@uw.edu'
+```
 And finally add and edit the filename paths as desired:
 ```
         MEDIA_URL = '/media/'
