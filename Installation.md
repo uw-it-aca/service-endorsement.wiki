@@ -212,6 +212,7 @@ And finally add and edit the filename paths as desired:
 
         urlpatterns = [
             #url(r'^admin/', admin.site.urls),
+            url(r'^saml/', include('uw_saml.urls')),
             url(r'^support', include('userservice.urls')),
             url(r'^logging/', include('django_client_logger.urls')),
             url(r'^', include('endorsement.urls')),
